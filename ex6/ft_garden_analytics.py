@@ -1,26 +1,30 @@
-
-
 class GardenManager:
+    """Garden Manager class"""
     def __init__(self, powerlevel) -> None:
+        """Creates a garden manager"""
         self.powerlevel = powerlevel
         self.plants = {}
 
     @staticmethod
     def create_garden_network(manager, owner):
+        """Creates a garden handled by manager belonging to owner"""
         manager.plants[owner] = Garden(owner)
         print(f"Created {owner}'s garden")
 
     @classmethod
     def from_string(cls, int_as_str):
+        """Creates a garden manager with power level set by parameter"""
         cls(int(int_as_str))
 
     def add_plant(self, owner, plant):
+        """Adds plant to owner's garden"""
         if not self.plants[owner]:
             print("Tried to add plant to non exitent garden")
             return
         self.plants[owner].add_plant(plant)
 
     def print_full_stats(self):
+        """Prints stats"""
         plant = 0
         flowering = 0
         prize = 0
@@ -46,24 +50,30 @@ class GardenManager:
 
 
 class Garden:
+    """Garden class"""
     def __init__(self, name) -> None:
+        """Creates a garden"""
         self.name = name
         self.plants = []
         self.stats = GardenStats()
 
     def add_plant(self, plant):
+        """Adds plant to garden"""
         self.plants += [plant]
         self.stats.add_plant(plant)
 
 
 class GardenStats:
+    """Helper class to manage stats"""
     def __init__(self) -> None:
+        """Creates GardenStats"""
         self.plant = 0
         self.flowering = 0
         self.prize = 0
         self.score = 0
 
     def add_plant(self, plant):
+        """Record an add_plant operation"""
         if plant.__class__ == PrizeFlower:
             self.prize += 1
             self.score += plant.prize
@@ -73,6 +83,7 @@ class GardenStats:
             self.plant += 1
 
     def print_stat(self, owner):
+        """Prints recorded stats"""
         print(f"=== {owner}'s Garden Report ===")
         total = self.plant + self.flowering + self.prize
         print(f"Total plants in {owner}'s garden: {total}")
@@ -84,18 +95,23 @@ class GardenStats:
 
 
 class Plant:
+    """Plant class"""
     def __init__(self, name, height) -> None:
+        """Creates plant"""
         self.name = name
         self.height = height
 
     def base_desc(self):
+        """Returns a base description of the plant"""
         return f"{self.name} ({self.__class__.__name__}): "\
             f"({self.height}cm"
 
     def print_desc(self):
+        """Prints description"""
         print(self.base_desc())
 
     def grow(self):
+        """Grows the plant"""
         self.height += 1
         return 1
 

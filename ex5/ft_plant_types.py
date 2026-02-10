@@ -1,15 +1,18 @@
 class Plant:
+    """Plant class"""
     def __init__(self, name, height, age) -> None:
+        """Creates a plant"""
         self.name = name
         self.age = age
         self.height = height
 
-    def base_desc(self):
+    def base_desc(self) -> str:
+        """Returns a base description of the plant"""
         return f"{self.name} ({self.__class__.__name__}): "\
             f"({self.height}cm, {self.age} days)"
 
     def print_desc(self):
-        pass
+        """Prints plant description"""
 
 
 class Flower(Plant):
@@ -18,6 +21,7 @@ class Flower(Plant):
         self.color = color
 
     def bloom(self):
+        """Prints blooming status"""
         print(f"{self.name} is blooming sadly...")
 
     def print_desc(self):
@@ -30,6 +34,7 @@ class Tree(Plant):
         self.trunk_diameter = trunk_diameter
 
     def produce_shade(self):
+        """Prints shade produced by tree"""
         print(f"{self.name} provides {self.trunk_diameter * 0.34}"
               "square meters of shade...")
 
